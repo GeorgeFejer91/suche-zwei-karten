@@ -39,8 +39,20 @@ body.inverted {
   min-height: 0;
 }
 
-.poster img {
+.sign {
   position: absolute;
+  display: grid;
+  grid-template-columns: 7% minmax(0, 1fr) 7%;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.sign img {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -50,19 +62,179 @@ body.inverted {
 }
 
 @supports (width: 1cqw) {
-  .poster img {
-    width: min(100cqw, 216cqh);
+  .sign {
+    width: min(100cqw, 252cqh);
     height: 100cqh;
-    object-fit: fill;
   }
 
+  .sign img { object-fit: fill; }
+
   @media (orientation: portrait) {
-    .poster img {
-      width: min(100cqh, 216cqw);
+    .sign {
+      width: min(100cqh, 252cqw);
       height: 100cqw;
       transform: rotate(90deg);
     }
   }
+}
+
+.party {
+  --pink: #ed416b;
+  --gold: #f7ac29;
+  --teal: #00a88c;
+  --blue: #5163df;
+  position: relative;
+  pointer-events: none;
+}
+
+.party-right { transform: scaleX(-1); }
+
+.balloon {
+  --hue: var(--pink);
+  --lean: -12deg;
+  position: absolute;
+  top: 23%;
+  left: 21%;
+  width: min(64%, 58px);
+  aspect-ratio: 0.79;
+  border-radius: 51% 49% 48% 52% / 43% 43% 57% 57%;
+  background:
+    radial-gradient(ellipse at 30% 26%, #ffffffb5 0%, transparent 37%),
+    var(--hue);
+  transform: rotate(var(--lean));
+}
+
+.balloon:nth-child(2) {
+  --hue: var(--gold);
+  --lean: 15deg;
+  top: 60%;
+  left: 18%;
+  width: min(55%, 49px);
+}
+
+.party-right .balloon { --hue: var(--blue); }
+.party-right .balloon:nth-child(2) { --hue: var(--teal); }
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  top: 96%;
+  left: 43%;
+  width: 14%;
+  height: 10%;
+  background: var(--hue);
+  clip-path: polygon(50% 0%, 100% 100%, 0 100%);
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 106%;
+  left: 45%;
+  width: 20%;
+  height: 45%;
+  border-left: 1px solid var(--ink);
+  border-radius: 40% 0 0 45%;
+}
+
+.confetti {
+  --hue: var(--blue);
+  --tilt: 30deg;
+  position: absolute;
+  top: 10%;
+  left: 34%;
+  width: 11%;
+  max-width: 13px;
+  aspect-ratio: 0.62;
+  border-radius: 2px;
+  background: var(--hue);
+  transform: rotate(var(--tilt));
+}
+
+.confetti:nth-child(4) {
+  --hue: var(--teal);
+  --tilt: -38deg;
+  top: 46%;
+  left: 17%;
+}
+
+.confetti:nth-child(5) {
+  --hue: var(--pink);
+  --tilt: 45deg;
+  top: 81%;
+  left: 72%;
+  aspect-ratio: 1;
+}
+
+.confetti:nth-child(6) {
+  --hue: var(--gold);
+  --tilt: 63deg;
+  top: 91%;
+  left: 26%;
+}
+
+.signal .sign::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 3% 6%, #ff3091a8, transparent 35%),
+    radial-gradient(ellipse at 7% 87%, #ffc527a1, transparent 34%),
+    radial-gradient(ellipse at 96% 13%, #6d53ffaa, transparent 36%),
+    radial-gradient(ellipse at 98% 82%, #08d8a1aa, transparent 31%),
+    repeating-conic-gradient(from 14deg, #f55bb623, #f6ba3223 18deg, #54d7b32b 36deg, #8774ff21 54deg, #f55bb623 72deg);
+}
+
+.signal:not(.inverted) .sign img { mix-blend-mode: multiply; }
+
+.signal .party::before,
+.signal .party::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 15deg, #ff4094 0deg 16deg, #ffc932 16deg 32deg,
+    #23d6a5 32deg 48deg, #7463ff 48deg 72deg
+  );
+  mask-image: radial-gradient(circle, transparent 22%, #000 37% 59%, transparent 70%);
+  transform: rotate(18deg);
+}
+
+.signal .party::before { top: 43%; }
+.signal .party::after {
+  top: 80%;
+  left: 12%;
+  width: 49%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal .sign::before { animation: color-drift 1850ms ease-in-out infinite alternate; }
+  .signal .party::before { animation: party-spin 1750ms linear infinite; }
+  .signal .party::after { animation: party-spin 1250ms linear infinite reverse; }
+  .signal .balloon { animation: balloon-drift 1050ms ease-in-out infinite alternate; }
+  .signal .balloon:nth-child(2) { animation-delay: -680ms; }
+  .signal .confetti { animation: confetti-drift 720ms ease-in-out infinite alternate; }
+  .signal .confetti:nth-child(even) { animation-direction: alternate-reverse; }
+}
+
+@keyframes color-drift {
+  to { transform: translate(-1%, -4%) scale(0.97, 0.93) skewX(-5deg); }
+}
+
+@keyframes party-spin {
+  to { transform: rotate(378deg); }
+}
+
+@keyframes balloon-drift {
+  to { transform: translate(7%, -18%) rotate(calc(var(--lean) + 12deg)); }
+}
+
+@keyframes confetti-drift {
+  to { transform: translate(28%, 85%) rotate(calc(var(--tilt) + 115deg)); }
 }
 
 .inverted .poster img { filter: invert(1); }
