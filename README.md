@@ -1,6 +1,6 @@
-# Suche zwei Karten
+# Suche 2 Karten
 
-[Live sign](https://georgefejer91.github.io/suche-zwei-karten/) · [JPEG](https://georgefejer91.github.io/suche-zwei-karten/suche-zwei-karten.jpg)
+[Live sign](https://georgefejer91.github.io/suche-zwei-karten/) · [JPEG](https://georgefejer91.github.io/suche-zwei-karten/suche-2-karten.jpg)
 
 Tap **Langsam**, **Mittel**, or **Schnell** to animate the sign. Tap the active speed again to stop. **Vollbild** opens the expanded sign and closes it on a second tap.
 

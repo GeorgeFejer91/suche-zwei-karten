@@ -61,6 +61,7 @@ fullscreenButton.addEventListener("click", async () => {
   } else {
     try {
       await document.documentElement.requestFullscreen();
+      screen.orientation?.lock?.("landscape").catch(() => {});
     } catch {
       setExpanded(true);
     }
