@@ -1,4 +1,4 @@
-import { createOilLayer } from "./oil-paint.js";
+import { createOilLayer } from "./oil-paint.js?v=7";
 
 const speedButtons = [...document.querySelectorAll("[data-interval]")];
 const signalButton = document.querySelector("#signal");

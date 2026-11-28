@@ -34,13 +34,28 @@ const fragmentShader = `
     float folds = sin(1.45 * q.x + 0.71 * q.y + 0.31 * t)
       + 0.57 * sin(1.72 * q.y - 0.86 * q.x - 0.42 * t)
       + 0.24 * cos(3.24 * q.x + 2.02 * q.y + 0.27 * t);
-    float hue = 0.29 * folds + 0.057 * t;
-    vec3 pigment = 0.5 + 0.5 * cos(6.2831853 * (hue + vec3(0.01, 0.67, 0.32)));
+    float dye = 0.5 + 0.5 * sin(6.2831853 * (0.26 * folds + 0.044 * t));
+    vec3 pigment = mix(
+      vec3(1.0, 0.07, 0.60),
+      vec3(0.72, 1.0, 0.08),
+      smoothstep(0.26, 0.78, dye)
+    );
+    float violet = pow(0.5 + 0.5 * cos(9.4 * folds - 0.42 * t), 7.0);
+    pigment = mix(pigment, vec3(0.43, 0.21, 0.87), 0.82 * violet);
 
     float rim = smoothstep(0.14, 0.66, length((uv - 0.5) * vec2(1.02, 1.28)));
     float gloss = pow(0.5 + 0.5 * cos(19.0 * folds + 0.28 * t), 9.0);
-    float paint = mix(0.43, 0.70, rim) - 0.19 * gloss;
-    vec3 color = mix(vec3(1.0, 0.97, 0.985), pigment, paint);
+    float paint = mix(0.49, 0.76, rim) - 0.24 * gloss;
+    vec3 color = mix(vec3(1.0, 0.975, 0.99), pigment, paint);
+
+    // The dark liquid stays outside the lettering, even at its widest point.
+    float side = min(uv.x, 1.0 - uv.x);
+    float tendril = pow(0.5 + 0.5 * sin(13.0 * uv.y + 1.8 * folds + 0.71 * t), 3.5);
+    float edge = 0.016 + 0.039 * tendril;
+    float tar = 1.0 - smoothstep(edge - 0.003, edge + 0.003, side);
+    float silver = exp(-abs(side - edge - 0.005) * 190.0);
+    color = mix(color, vec3(0.057, 0.021, 0.077), tar);
+    color = mix(color, vec3(1.0, 0.80, 1.0), 0.53 * silver);
 
     gl_FragColor = vec4(color, 1.0);
   }

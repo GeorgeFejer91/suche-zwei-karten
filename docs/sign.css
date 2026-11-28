@@ -183,11 +183,11 @@ body.inverted {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 3% 6%, #ff3091a8, transparent 35%),
-    radial-gradient(ellipse at 7% 87%, #ffc527a1, transparent 34%),
-    radial-gradient(ellipse at 96% 13%, #6d53ffaa, transparent 36%),
-    radial-gradient(ellipse at 98% 82%, #08d8a1aa, transparent 31%),
-    repeating-conic-gradient(from 14deg, #f55bb623, #f6ba3223 18deg, #54d7b32b 36deg, #8774ff21 54deg, #f55bb623 72deg);
+    radial-gradient(ellipse at 3% 6%, #f726a3a8, transparent 35%),
+    radial-gradient(ellipse at 7% 87%, #c8ff30b6, transparent 34%),
+    radial-gradient(ellipse at 96% 13%, #9bff26b4, transparent 36%),
+    radial-gradient(ellipse at 98% 82%, #881dee9c, transparent 31%),
+    repeating-conic-gradient(from 14deg, #f35ab531, #cbfd362f 18deg, #a427f02b 36deg, #e964c42a 54deg, #f35ab531 72deg);
 }
 
 .oil-paint {
@@ -206,6 +206,19 @@ body.inverted {
 
 .signal:not(.inverted) .sign img { mix-blend-mode: multiply; }
 
+.signal .party {
+  --pink: #ff2698;
+  --gold: #f4ff55;
+  --teal: #a8e71f;
+  --blue: #9372ff;
+}
+
+.signal .balloon {
+  box-shadow: inset -0.3em -0.24em 0.5em #17071d66, inset 0 0 0 1px #ebe1f47f;
+}
+
+.signal .confetti { border-radius: 0; }
+
 .signal .party::before,
 .signal .party::after {
   content: "";
@@ -222,7 +235,16 @@ body.inverted {
   transform: rotate(18deg);
 }
 
-.signal .party::before { top: 43%; }
+.signal .party::before {
+  top: 43%;
+  background:
+    radial-gradient(circle at 39% 36%, #fff5fe 0 6%, transparent 8%),
+    radial-gradient(circle at center, #13051b 0 20%, transparent 21%),
+    repeating-conic-gradient(from 20deg, #bdf12e 0deg 9deg, #4d391d 11deg,
+      #fa2f9c 18deg, #f2d8f8 22deg, #6f337b 30deg);
+  mask-image: radial-gradient(circle, #000 0 55%, transparent 72%);
+}
+
 .signal .party::after {
   top: 80%;
   left: 12%;
@@ -231,7 +253,7 @@ body.inverted {
 
 @media (prefers-reduced-motion: no-preference) {
   .signal .sign::before { animation: color-drift 1850ms ease-in-out infinite alternate; }
-  .signal .party::before { animation: party-spin 1750ms linear infinite; }
+  .signal .party::before { animation: party-spin 5200ms linear infinite; }
   .signal .party::after { animation: party-spin 1250ms linear infinite reverse; }
   .signal .balloon { animation: balloon-drift 1050ms ease-in-out infinite alternate; }
   .signal .balloon:nth-child(2) { animation-delay: -680ms; }
@@ -270,11 +292,11 @@ body.inverted {
   inset-inline-start: 0;
   width: 11%;
   background:
-    radial-gradient(ellipse at 66% 31%, #ff4e8e99, transparent 49%),
-    linear-gradient(0deg, #170512 0%, transparent 28%, transparent 65%, #ffb8cf66 99%),
-    repeating-linear-gradient(89deg, #370420 0%, #910e4b 19%, #c52e6b 26%, #510527 35%);
-  clip-path: polygon(0 0, 100% 0, 88% 12%, 73% 23%, 59% 34%, 53% 48%,
-    55% 65%, 63% 83%, 71% 100%, 0 100%);
+    radial-gradient(ellipse at 75% 29%, #ff0b8bb7, transparent 49%),
+    linear-gradient(0deg, #080506 0%, transparent 30%, transparent 67%, #ffa5d05e 99%),
+    repeating-linear-gradient(89deg, #150a16 0%, #760b43 17%, #c1377a 26%, #21091e 36%);
+  clip-path: polygon(0 0, 100% 0, 88% 11%, 91% 14%, 71% 22%, 75% 25%, 58% 36%,
+    61% 39%, 50% 49%, 59% 63%, 57% 68%, 68% 81%, 64% 86%, 75% 100%, 0 100%);
   transform-origin: left center;
 }
 
@@ -294,10 +316,10 @@ body.inverted {
   inset: -24%;
   transform-origin: center 32%;
   background:
-    conic-gradient(from 141deg at 36% 18%, transparent 0deg 5deg, #fff7bb88 9deg,
-      #fff4ce55 19deg, transparent 27deg),
-    conic-gradient(from 192deg at 64% 19%, transparent 0deg 4deg, #fce9ff8c 9deg,
-      #b6c8ff55 19deg, transparent 26deg);
+    conic-gradient(from 141deg at 36% 18%, transparent 0deg 5deg, #efff8f88 9deg,
+      #f5ffbb55 19deg, transparent 27deg),
+    conic-gradient(from 192deg at 64% 19%, transparent 0deg 4deg, #ffe0fb8c 9deg,
+      #e18cff55 19deg, transparent 26deg);
 }
 
 .signal .spotlights { display: block; }
@@ -313,17 +335,21 @@ body.inverted {
   content: "";
   position: absolute;
   inset-inline: 0;
-  height: clamp(4px, 1.65cqh, 16px);
-  background: linear-gradient(#380b31 0%, #fbccd9 28%, #fff7df 37%,
-    #7b405b 52%, #c782ab 72%, #22091a 100%);
+  height: clamp(4px, 2.1cqh, 19px);
+  background: linear-gradient(#16151b 0%, #d7c9f3 23%, #fff 34%,
+    #4e365f 48%, #945f9b 64%, #180c20 100%);
 }
 
-.stage-rim::before { top: 0; }
+.stage-rim::before {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 91% 58%, 89% 96%, 74% 70%,
+    69% 100%, 54% 74%, 40% 92%, 24% 64%, 21% 100%, 12% 75%, 0 95%);
+}
 
 .stage-rim::after {
   bottom: 0;
   background:
-    radial-gradient(ellipse at center, #fff5c8 0%, #fff5c8 13%, #ff8bab 24%, transparent 51%)
+    radial-gradient(ellipse at center, #f0ff99 0%, #f0ff99 13%, #f361b9 27%, transparent 51%)
       0 0 / clamp(18px, 4.4cqw, 62px) 100% repeat-x,
     linear-gradient(#32112b, #07040a);
 }
@@ -340,10 +366,25 @@ body.inverted {
 
 .signal .rim-sweep { display: block; }
 
+.stage-scar {
+  display: none;
+  position: absolute;
+  inset-inline: 9%;
+  top: 50%;
+  height: clamp(2px, 0.85cqh, 7px);
+  background: linear-gradient(90deg, #170c19 0% 17%, transparent 17% 24%,
+    #170c19 24% 46%, #ffdaf5 47% 52%, transparent 52% 65%, #170c19 65% 100%);
+  clip-path: polygon(0 63%, 21% 19%, 35% 59%, 54% 0%, 63% 51%, 84% 26%, 100% 65%, 82% 70%,
+    64% 98%, 50% 53%, 31% 100%, 18% 61%, 0 100%);
+}
+
+.signal .stage-scar { display: block; }
+
 @media (prefers-reduced-motion: no-preference) {
   .curtain { transition: transform 1050ms cubic-bezier(0.13, 0.81, 0.23, 1); }
   .signal .spotlights { animation: lighting-sweep 3600ms ease-in-out infinite alternate; }
   .signal .rim-sweep { animation: rim-glint 720ms ease-in-out infinite alternate; }
+  .signal .stage-scar { animation: scar-drift 2100ms ease-in-out infinite alternate; }
 }
 
 @keyframes lighting-sweep {
@@ -353,6 +394,10 @@ body.inverted {
 
 @keyframes rim-glint {
   to { transform: translateX(372%); }
+}
+
+@keyframes scar-drift {
+  to { transform: translateX(3%) scaleX(0.93); }
 }
 
 .controls {
