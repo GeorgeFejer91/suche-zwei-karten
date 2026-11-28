@@ -1,4 +1,5 @@
 const speedButtons = [...document.querySelectorAll("[data-interval]")];
+const signalButton = document.querySelector("#signal");
 const fullscreenButton = document.querySelector("#fullscreen");
 const body = document.body;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,7 +29,13 @@ function update() {
   if (interval && !reduceMotion.matches) timer = setTimeout(update, interval);
 }
 
+function setSignal(enabled) {
+  body.classList.toggle("signal", enabled);
+  signalButton.setAttribute("aria-pressed", String(enabled));
+}
+
 function selectSpeed(speed) {
+  if (speed) setSignal(false);
   interval = speed;
   for (const button of speedButtons) {
     button.setAttribute("aria-pressed", String(Number(button.dataset.interval) === interval));
@@ -43,8 +50,15 @@ for (const button of speedButtons) {
   });
 }
 
+signalButton.addEventListener("click", () => {
+  selectSpeed(0);
+  setSignal(!body.classList.contains("signal"));
+});
+
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) selectSpeed(0);
+  if (!document.hidden) return;
+  selectSpeed(0);
+  setSignal(false);
 });
 reduceMotion.addEventListener("change", update);
 
@@ -73,7 +87,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !document.fullscreenElement) setExpanded(false);
 });
 
-const buttons = [...speedButtons, fullscreenButton];
+const buttons = [...speedButtons, signalButton, fullscreenButton];
 for (const button of buttons) button.disabled = false;
 
 async function measureControls() {

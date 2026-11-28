@@ -67,6 +67,39 @@ body.inverted {
 
 .inverted .poster img { filter: invert(1); }
 
+.signal .poster::before,
+.signal .poster::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 4%;
+  width: 18%;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.signal .poster::before { top: 0.25rem; }
+.signal .poster::after { bottom: 0.25rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal .poster::before,
+  .signal .poster::after {
+    animation: border-sweep 360ms linear infinite alternate;
+  }
+
+  .signal .poster::after { animation-direction: alternate-reverse; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal .poster::after { left: 78%; }
+}
+
+@keyframes border-sweep {
+  to { transform: translateX(411%); }
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -106,4 +139,4 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.expanded .controls button[data-interval] { display: none; }
+.expanded .controls button:not(#fullscreen) { display: none; }
