@@ -1,11 +1,9 @@
-# suche-zwei-karten
+# Suche zwei Karten
 
-Display a high-contrast phone sign asking for two theater tickets.
+[Live sign](https://georgefejer91.github.io/suche-zwei-karten/) · [JPEG](https://georgefejer91.github.io/suche-zwei-karten/suche-zwei-karten.jpg)
 
-This repository was initialized on 2026-11-28. Product structure is
-intentionally not scaffolded until the first real deliverable selects it.
+Tap **Langsam**, **Mittel**, or **Schnell** to animate the sign. Tap the active speed again to stop. **Vollbild** opens the expanded sign and closes it on a second tap.
 
-AI-agent project context starts at [`for-ai/README.md`](./for-ai/README.md).
+The site is served directly from `docs/` by GitHub Pages. Run `python -m http.server 8000 --directory docs` for local preview. The browser uses the vendored Pretext 1.0.0 layout modules from the locked package. Their MIT license and the Barlow font license ship alongside the site.
 
-Repository: https://github.com/GeorgeFejer91/suche-zwei-karten
-Visibility at initialization: public
+AI-agent project context starts at [for-ai](./for-ai/README.md).

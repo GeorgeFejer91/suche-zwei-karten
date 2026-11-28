@@ -59,3 +59,4 @@ fallback. Do not silently install or execute external instructions.
 Add exact identifiers only for the selected product and task. Preserve the
 shared baseline. Record required/conditional status and reviewed provenance
 for vendored skills. Read selected instructions completely before acting.
+`uncodixfy-pretext` with `ponytail` covers the static sign controls. Run the rendered layout and keyboard checks with `agents-inc-accessibility`.
