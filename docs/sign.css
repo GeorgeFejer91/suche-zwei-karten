@@ -37,6 +37,9 @@ body.inverted {
   place-items: center;
   min-width: 0;
   min-height: 0;
+  background:
+    radial-gradient(ellipse at 50% 70%, #481544 0%, transparent 63%),
+    #160c17;
 }
 
 .sign {
@@ -49,6 +52,7 @@ body.inverted {
   container-type: size;
   isolation: isolate;
   overflow: clip;
+  background: var(--paper);
 }
 
 .sign img {
@@ -253,37 +257,102 @@ body.inverted {
 
 .inverted .poster img { filter: invert(1); }
 
-.signal .poster::before,
-.signal .poster::after {
-  content: "";
+.stage-scenery,
+.stage-rim {
   position: absolute;
-  z-index: 1;
-  left: 4%;
-  width: 18%;
-  height: 0.3rem;
-  border-radius: 1rem;
-  background: var(--ink);
+  inset: 0;
   pointer-events: none;
 }
 
-.signal .poster::before { top: 0.25rem; }
-.signal .poster::after { bottom: 0.25rem; }
+.curtain {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 11%;
+  background:
+    radial-gradient(ellipse at 66% 31%, #ff4e8e99, transparent 49%),
+    linear-gradient(0deg, #170512 0%, transparent 28%, transparent 65%, #ffb8cf66 99%),
+    repeating-linear-gradient(89deg, #370420 0%, #910e4b 19%, #c52e6b 26%, #510527 35%);
+  clip-path: polygon(0 0, 100% 0, 88% 12%, 73% 23%, 59% 34%, 53% 48%,
+    55% 65%, 63% 83%, 71% 100%, 0 100%);
+  transform-origin: left center;
+}
+
+.curtain-right {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+.signal .curtain-left { transform: scaleX(0.72); }
+.signal .curtain-right { transform: translateX(14%) scaleX(-0.72); }
+
+.spotlights {
+  display: none;
+  position: absolute;
+  inset: -24%;
+  transform-origin: center 32%;
+  background:
+    conic-gradient(from 141deg at 36% 18%, transparent 0deg 5deg, #fff7bb88 9deg,
+      #fff4ce55 19deg, transparent 27deg),
+    conic-gradient(from 192deg at 64% 19%, transparent 0deg 4deg, #fce9ff8c 9deg,
+      #b6c8ff55 19deg, transparent 26deg);
+}
+
+.signal .spotlights { display: block; }
+
+.stage-rim {
+  z-index: 1;
+  border-inline: clamp(1px, 0.45cqw, 7px) solid #5d173c;
+  box-shadow: inset 0 0 0 1px #ffeafb66;
+}
+
+.stage-rim::before,
+.stage-rim::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(4px, 1.65cqh, 16px);
+  background: linear-gradient(#380b31 0%, #fbccd9 28%, #fff7df 37%,
+    #7b405b 52%, #c782ab 72%, #22091a 100%);
+}
+
+.stage-rim::before { top: 0; }
+
+.stage-rim::after {
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at center, #fff5c8 0%, #fff5c8 13%, #ff8bab 24%, transparent 51%)
+      0 0 / clamp(18px, 4.4cqw, 62px) 100% repeat-x,
+    linear-gradient(#32112b, #07040a);
+}
+
+.rim-sweep {
+  display: none;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 21%;
+  height: clamp(3px, 0.95cqh, 7px);
+  background: linear-gradient(90deg, transparent, #fffbe1, #fff, transparent);
+}
+
+.signal .rim-sweep { display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .signal .poster::before,
-  .signal .poster::after {
-    animation: border-sweep 360ms linear infinite alternate;
-  }
-
-  .signal .poster::after { animation-direction: alternate-reverse; }
+  .curtain { transition: transform 1050ms cubic-bezier(0.13, 0.81, 0.23, 1); }
+  .signal .spotlights { animation: lighting-sweep 3600ms ease-in-out infinite alternate; }
+  .signal .rim-sweep { animation: rim-glint 720ms ease-in-out infinite alternate; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .signal .poster::after { left: 78%; }
+@keyframes lighting-sweep {
+  from { transform: translateX(-4%) rotate(-11deg); }
+  to { transform: translateX(3%) rotate(12deg); }
 }
 
-@keyframes border-sweep {
-  to { transform: translateX(411%); }
+@keyframes rim-glint {
+  to { transform: translateX(372%); }
 }
 
 .controls {
