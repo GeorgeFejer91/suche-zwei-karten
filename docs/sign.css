@@ -186,6 +186,20 @@ body.inverted {
     repeating-conic-gradient(from 14deg, #f55bb623, #f6ba3223 18deg, #54d7b32b 36deg, #8774ff21 54deg, #f55bb623 72deg);
 }
 
+.oil-paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal .oil-paint[data-active="true"] { visibility: visible; }
+  .signal .sign:has(.oil-paint[data-active="true"])::before { animation: none; }
+}
+
 .signal:not(.inverted) .sign img { mix-blend-mode: multiply; }
 
 .signal .party::before,

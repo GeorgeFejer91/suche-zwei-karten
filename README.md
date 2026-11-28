@@ -2,7 +2,7 @@
 
 [Live sign](https://georgefejer91.github.io/suche-zwei-karten/) · [JPEG](https://georgefejer91.github.io/suche-zwei-karten/suche-1-karte-party.jpg)
 
-Tap **Langsam**, **Mittel**, or **Schnell** to animate the sign. Tap the active speed again to stop. **Signal** animates the color washes, balloons, pinwheels, and confetti with the lettering steady. **Vollbild** opens the expanded sign and closes it on a second tap.
+Tap **Langsam**, **Mittel**, or **Schnell** to animate the sign. Tap the active speed again to stop. **Signal** animates liquid color ribbons, balloons, pinwheels, and confetti with the lettering steady. Browsers without WebGL use the drifting color wash. **Vollbild** opens the expanded sign and closes it on a second tap.
 
 The site is served directly from `docs/` by GitHub Pages. Run `python -m http.server 8000 --directory docs` for local preview. The browser uses the vendored Pretext 1.0.0 layout modules from the locked package. Their MIT license and the Barlow font license ship alongside the site.
 

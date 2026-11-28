@@ -1,8 +1,11 @@
+import { createOilLayer } from "./oil-paint.js";
+
 const speedButtons = [...document.querySelectorAll("[data-interval]")];
 const signalButton = document.querySelector("#signal");
 const fullscreenButton = document.querySelector("#fullscreen");
 const body = document.body;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const setOilRunning = createOilLayer(document.querySelector(".oil-paint"));
 const shortestInterval = 250;
 let interval = 0;
 let inverted = false;
@@ -32,6 +35,7 @@ function update() {
 function setSignal(enabled) {
   body.classList.toggle("signal", enabled);
   signalButton.setAttribute("aria-pressed", String(enabled));
+  setOilRunning(enabled && !reduceMotion.matches);
 }
 
 function selectSpeed(speed) {
@@ -60,7 +64,10 @@ document.addEventListener("visibilitychange", () => {
   selectSpeed(0);
   setSignal(false);
 });
-reduceMotion.addEventListener("change", update);
+reduceMotion.addEventListener("change", () => {
+  setOilRunning(body.classList.contains("signal") && !reduceMotion.matches);
+  update();
+});
 
 function setExpanded(expanded) {
   body.classList.toggle("expanded", expanded);
