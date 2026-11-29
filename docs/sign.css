@@ -183,11 +183,11 @@ body.inverted {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 3% 6%, #f726a3a8, transparent 35%),
-    radial-gradient(ellipse at 7% 87%, #c8ff30b6, transparent 34%),
-    radial-gradient(ellipse at 96% 13%, #9bff26b4, transparent 36%),
+    radial-gradient(ellipse at 3% 6%, #f20b65a8, transparent 35%),
+    radial-gradient(ellipse at 7% 87%, #ff7126b6, transparent 34%),
+    radial-gradient(ellipse at 96% 13%, #ff6027b4, transparent 36%),
     radial-gradient(ellipse at 98% 82%, #881dee9c, transparent 31%),
-    repeating-conic-gradient(from 14deg, #f35ab531, #cbfd362f 18deg, #a427f02b 36deg, #e964c42a 54deg, #f35ab531 72deg);
+    repeating-conic-gradient(from 14deg, #f35a9a31, #fdbb362f 18deg, #a427f02b 36deg, #e964c42a 54deg, #f35a9a31 72deg);
 }
 
 .oil-paint {
@@ -202,15 +202,28 @@ body.inverted {
 @media (prefers-reduced-motion: no-preference) {
   .signal .oil-paint[data-active="true"] { visibility: visible; }
   .signal .sign:has(.oil-paint[data-active="true"])::before { animation: none; }
+  .signal .sign img { animation: title-warp 3050ms ease-in-out infinite alternate; }
+
+  .signal .oil-paint[data-active="true"] ~ img {
+    opacity: 0;
+    animation: none;
+  }
+
+  .signal .oil-paint[data-active="true"] ~ .stage-scenery .spotlights { opacity: 0.24; }
 }
 
 .signal:not(.inverted) .sign img { mix-blend-mode: multiply; }
 
+@keyframes title-warp {
+  from { transform: skewX(-2.5deg) scale(0.985, 1.015); }
+  to { transform: skewX(3deg) scale(1.018, 0.98); }
+}
+
 .signal .party {
-  --pink: #ff2698;
-  --gold: #f4ff55;
-  --teal: #a8e71f;
-  --blue: #9372ff;
+  --pink: #e83458;
+  --gold: #d8b2a3;
+  --teal: #70274a;
+  --blue: #9b689f;
 }
 
 .signal .balloon {
@@ -349,7 +362,7 @@ body.inverted {
 .stage-rim::after {
   bottom: 0;
   background:
-    radial-gradient(ellipse at center, #f0ff99 0%, #f0ff99 13%, #f361b9 27%, transparent 51%)
+    radial-gradient(ellipse at center, #fff0bb 0%, #fff0bb 13%, #ed4b6d 27%, transparent 51%)
       0 0 / clamp(18px, 4.4cqw, 62px) 100% repeat-x,
     linear-gradient(#32112b, #07040a);
 }

@@ -1,11 +1,14 @@
-import { createOilLayer } from "./oil-paint.js?v=7";
+import { createOilLayer } from "./oil-paint.js?v=8";
 
 const speedButtons = [...document.querySelectorAll("[data-interval]")];
 const signalButton = document.querySelector("#signal");
 const fullscreenButton = document.querySelector("#fullscreen");
 const body = document.body;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const setOilRunning = createOilLayer(document.querySelector(".oil-paint"));
+const setOilRunning = createOilLayer(
+  document.querySelector(".oil-paint"),
+  document.querySelector(".sign img"),
+);
 const shortestInterval = 250;
 let interval = 0;
 let inverted = false;
